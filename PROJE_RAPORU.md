@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Hafta: Problem Tanımı ve Sistem Tasarımı (20P)
+## 1. Hafta: Problem Tanımı ve Sistem Tasarımı 
 
 ---
 
@@ -159,7 +159,7 @@ Projede bulunan ana fonksiyonlar:
 
 ---
 
-## 2. Hafta: Temel Fonksiyonların Geliştirilmesi (20P)
+## 2. Hafta: Temel Fonksiyonların Geliştirilmesi 
 
 ---
 
@@ -437,7 +437,7 @@ except Choice.DoesNotExist:
 
 ---
 
-## 3. Hafta: Gelişmiş Özellikler ve Proje Zenginleştirme (20P)
+## 3. Hafta: Gelişmiş Özellikler ve Proje Zenginleştirme 
 
 ---
 
@@ -632,7 +632,7 @@ base.html (Ana şablon — 285 satır)
 
 ---
 
-## 4. Hafta: Test, Senaryolar ve Değerlendirme (20P)
+## 4. Hafta: Test, Senaryolar ve Değerlendirme 
 
 ---
 
