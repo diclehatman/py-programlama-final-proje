@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ quiz.title }} — QuizPlatform{% endblock %}
+
+{% block content %}
+
+<!-- BREADCRUMB -->
+<div style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin-bottom:24px;">
+    <a href="{% url 'home' %}" class="text-link" style="color:var(--muted);">Dersler</a>
+    <span>›</span>
+    <a href="javascript:history.back()" class="text-link" style="color:var(--muted);">{{ quiz.course.name }}</a>
+    <span>›</span>
+    <span style="color:var(--text); font-weight:600;">{{ quiz.title }}</span>
+</div>
+
+<!-- ÜST BAR -->
+<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:32px;">
+    <div>
+        <div class="accent-line"></div>
+        <h1 style="font-size:1.4rem; font-weight:800; letter-spacing:-0.3px;">{{ quiz.title }}</h1>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">{{ questions|length }} soru</p>
+    </div>
+
+    <!-- SAYAÇ -->
+    <div id="timer-box" style="background:var(--accent); border-radius:14px; padding:14px 24px; text-align:center; min-width:120px;">
+        <div style="font-size:0.7rem; color:rgba(255,255,255,0.6); margin-bottom:4px; text-transform:uppercase; letter-spacing:1px; font-weight:700;">Kalan Süre</div>
+        <div id="timer" style="font-size:1.6rem; font-weight:800; color:white; font-variant-numeric:tabular-nums; letter-spacing:-0.5px;">
+            {{ quiz.time_limit }}:00
+        </div>
+    </div>
+</div>
+
+<form method="POST" id="quiz-form">
+    {% csrf_token %}
+
+    <div style="display:grid; gap:20px;">
+        {% for question in questions %}
+        <div class="card" style="padding:28px;">
+
+            <!-- SORU BAŞLIĞI -->
+            <div style="display:flex; gap:14px; margin-bottom:20px;">
+                <div style="width:32px; height:32px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:0.85rem; flex-shrink:0;">
+                    {{ forloop.counter }}
+                </div>
+                <div style="font-weight:700; line-height:1.6; font-size:0.95rem; padding-top:4px;">
+                    {{ question.text }}
+                </div>
+            </div>
+
+            <!-- ŞIKLAR -->
+            <div style="display:grid; gap:10px;">
+                {% for choice in question.choice_set.all %}
+                <label style="display:flex; align-items:center; gap:14px; padding:14px 18px;
+                              border:1.5px solid var(--border); border-radius:10px; cursor:pointer;
+                              transition:all 0.15s; font-size:0.9rem; font-weight:500;"
+                       onmouseover="this.style.borderColor='var(--accent)'; this.style.background='rgba(30,58,95,0.04)'; this.style.transform='translateX(4px)'"
+                       onmouseout="this.style.borderColor='var(--border)'; this.style.background='transparent'; this.style.transform='translateX(0)'">
+                    <input type="radio" name="q{{ question.id }}" value="{{ choice.id }}"
+                           style="accent-color:var(--accent); width:17px; height:17px; flex-shrink:0;">
+                    {{ choice.text }}
+                </label>
+                {% endfor %}
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top:32px; display:flex; justify-content:space-between; align-items:center;">
+        <a href="javascript:history.back()" class="btn btn-ghost">← Geri Dön</a>
+        <button type="submit" class="btn btn-primary" style="padding:13px 36px; font-size:0.95rem;">
+            Sınavı Bitir ✓
+        </button>
+    </div>
+</form>
+
+<script>
+    const totalSeconds = parseInt("{{ quiz.time_limit }}") * 60;
+    let remaining = totalSeconds;
+    const timerEl = document.getElementById('timer');
+    const timerBox = document.getElementById('timer-box');
+    const form = document.getElementById('quiz-form');
+
+    function updateTimer() {
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        timerEl.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+
+        if (remaining <= 60) {
+            timerBox.style.background = 'var(--danger)';
+        }
+
+        if (remaining <= 0) {
+            form.submit();
+            return;
+        }
+
+        remaining--;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+
+{% endblock %}

@@ -1,0 +1,243 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    .bulk-container {
+        margin-top: 20px;
+    }
+    /* Tabs */
+    .tabs {
+        display: flex;
+        border-bottom: 2px solid #e5e7eb;
+        margin-bottom: 20px;
+    }
+    .tab-btn {
+        padding: 12px 24px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #6b7280;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all 0.3s;
+    }
+    .tab-btn.active {
+        color: #4f46e5;
+        border-bottom-color: #4f46e5;
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: flex;
+        gap: 20px;
+    }
+    
+    /* Layouts */
+    .main-panel {
+        flex: 2;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .side-panel {
+        flex: 1;
+        background: #f9fafb;
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 4px solid #4f46e5;
+    }
+    
+    /* Pool Table */
+    .pool-table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+    .pool-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .pool-table th {
+        background: #f3f4f6;
+        padding: 12px;
+        text-align: left;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .pool-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+    .search-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+    
+    /* Common */
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: #374151; }
+    .form-control { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .btn-primary { background: #4f46e5; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: #4338ca; }
+    .example-box { background: #111827; color: #e5e7eb; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; white-space: pre-wrap; margin-top: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="bulk-container">
+    <h1>{{ title }}</h1>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+        <div class="tab-btn active" onclick="switchTab(event, 'text-tab')">Metin ile Yükle</div>
+        <div class="tab-btn" onclick="switchTab(event, 'pool-tab')">Soru Havuzundan Seç</div>
+    </div>
+
+    <!-- Tab 1: Text Upload -->
+    <div id="text-tab" class="tab-content active">
+        <div class="main-panel">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="text_upload">
+                <div class="form-group">
+                    <label>{{ form.quiz.label }}</label>
+                    {{ form.quiz }}
+                </div>
+                <div class="form-group">
+                    <label>{{ form.data.label }}</label>
+                    {{ form.data }}
+                    <p class="help" style="font-size: 0.8rem; color: #6b7280; margin-top: 5px;">{{ form.data.help_text }}</p>
+                </div>
+                <button type="submit" class="btn-primary">Soruları Oluştur</button>
+            </form>
+        </div>
+        <div class="side-panel">
+            <h3>Format Kılavuzu</h3>
+            <p>Sorularınızı aşağıdaki düzende hazırlayıp yapıştırın:</p>
+            <div class="example-box">Soru: Türkiye'nin başkenti neresidir?
+* Ankara
+- İstanbul
+- İzmir
+- Bursa
+
+Soru: 2 + 2 kaç eder?
+- 3
+* 4
+- 5</div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Question Pool -->
+    <div id="pool-tab" class="tab-content">
+        <div class="main-panel" style="flex: 3;">
+            <form method="post" id="pool-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="pool_upload">
+                
+                <div class="form-group" style="width: 300px;">
+                    <label>Hedef Sınav (Quiz)</label>
+                    <select name="target_quiz" class="form-control" required>
+                        <option value="">--- Seçiniz ---</option>
+                        {% for qz in quizzes %}
+                            <option value="{{ qz.id }}">{{ qz.course.name }} - {{ qz.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <label>Havuzdaki Sorular</label>
+                <input type="text" id="pool-search" class="search-input" placeholder="Soru metni veya sınav adına göre ara...">
+                
+                <div class="pool-table-container">
+                    <table class="pool-table" id="questions-table">
+                        <thead>
+                            <tr>
+                                <th width="40"><input type="checkbox" id="select-all"></th>
+                                <th>Soru Metni</th>
+                                <th>Kaynak Sınav</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for q in questions_pool %}
+                            <tr>
+                                <td><input type="checkbox" name="question_ids" value="{{ q.id }}" class="q-checkbox"></td>
+                                <td>{{ q.text|truncatechars:100 }}</td>
+                                <td><small>{{ q.quiz.title }}</small></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" style="text-align: center; padding: 20px;">Havuzda henüz soru yok.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn-primary">Seçilenleri Kopyala</button>
+                </div>
+            </form>
+        </div>
+        <div class="side-panel">
+            <h3>Soru Havuzu Nedir?</h3>
+            <p>Sistemdeki mevcut tüm sorular burada listelenir. İstediğiniz soruları seçerek, seçeceğiniz yeni bir sınava <strong>kopyalayabilirsiniz.</strong></p>
+            <p><i class="fas fa-info-circle"></i> Sorular kopyalanırken tüm şıklarıyla birlikte aktarılır.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "flex";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Search function for pool
+    document.getElementById('pool-search').addEventListener('keyup', function() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("pool-search");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("questions-table");
+        tr = table.getElementsByTagName("tr");
+
+        for (i = 1; i < tr.length; i++) {
+            tr[i].style.display = "none";
+            td = tr[i].getElementsByTagName("td");
+            for (var j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    txtValue = td[j].textContent || td[j].innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                        break;
+                    }
+                }
+            }
+        }
+    });
+
+    // Select all checkbox
+    document.getElementById('select-all').addEventListener('change', function() {
+        var checkboxes = document.getElementsByClassName('q-checkbox');
+        for (var i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = this.checked;
+        }
+    });
+</script>
+{% endblock %}

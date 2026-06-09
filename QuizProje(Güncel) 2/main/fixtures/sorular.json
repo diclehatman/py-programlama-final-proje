@@ -1,0 +1,198 @@
+[
+  {"model": "main.course", "pk": 1, "fields": {"name": "Python"}},
+  {"model": "main.course", "pk": 2, "fields": {"name": "C#"}},
+  {"model": "main.course", "pk": 3, "fields": {"name": "PHP"}},
+
+  {"model": "main.quiz", "pk": 1, "fields": {"course": 1, "title": "Python Temelleri", "time_limit": 10}},
+  {"model": "main.quiz", "pk": 2, "fields": {"course": 1, "title": "Python Veri Yapıları", "time_limit": 15}},
+  {"model": "main.quiz", "pk": 3, "fields": {"course": 2, "title": "C# Temelleri", "time_limit": 10}},
+  {"model": "main.quiz", "pk": 4, "fields": {"course": 2, "title": "C# OOP", "time_limit": 15}},
+  {"model": "main.quiz", "pk": 5, "fields": {"course": 3, "title": "PHP Temelleri", "time_limit": 10}},
+  {"model": "main.quiz", "pk": 6, "fields": {"course": 3, "title": "PHP ve MySQL", "time_limit": 15}},
+
+  {"model": "main.question", "pk": 1, "fields": {"quiz": 1, "text": "Python'da bir değişken tanımlamak için hangi anahtar kelime kullanılır?"}},
+  {"model": "main.question", "pk": 2, "fields": {"quiz": 1, "text": "Python'da yorum satırı hangi sembolle başlar?"}},
+  {"model": "main.question", "pk": 3, "fields": {"quiz": 1, "text": "Python'da ekrana çıktı vermek için hangi fonksiyon kullanılır?"}},
+  {"model": "main.question", "pk": 4, "fields": {"quiz": 1, "text": "Python hangi tip bir dildir?"}},
+  {"model": "main.question", "pk": 5, "fields": {"quiz": 1, "text": "Python'da 'int' ne anlama gelir?"}},
+
+  {"model": "main.question", "pk": 6, "fields": {"quiz": 2, "text": "Python'da liste tanımlamak için hangi semboller kullanılır?"}},
+  {"model": "main.question", "pk": 7, "fields": {"quiz": 2, "text": "Python'da sözlük (dictionary) hangi sembollerle tanımlanır?"}},
+  {"model": "main.question", "pk": 8, "fields": {"quiz": 2, "text": "Python'da tuple ile listenin farkı nedir?"}},
+  {"model": "main.question", "pk": 9, "fields": {"quiz": 2, "text": "Python'da bir listeye eleman eklemek için hangi metod kullanılır?"}},
+  {"model": "main.question", "pk": 10, "fields": {"quiz": 2, "text": "Python'da 'len()' fonksiyonu ne işe yarar?"}},
+
+  {"model": "main.question", "pk": 11, "fields": {"quiz": 3, "text": "C#'ta bir sınıf tanımlamak için hangi anahtar kelime kullanılır?"}},
+  {"model": "main.question", "pk": 12, "fields": {"quiz": 3, "text": "C#'ta ekrana çıktı vermek için hangi komut kullanılır?"}},
+  {"model": "main.question", "pk": 13, "fields": {"quiz": 3, "text": "C#'ta tam sayı tipi hangi anahtar kelimeyle tanımlanır?"}},
+  {"model": "main.question", "pk": 14, "fields": {"quiz": 3, "text": "C#'ta yorum satırı hangi sembolle başlar?"}},
+  {"model": "main.question", "pk": 15, "fields": {"quiz": 3, "text": "C#'ta string birleştirme için hangi operatör kullanılır?"}},
+
+  {"model": "main.question", "pk": 16, "fields": {"quiz": 4, "text": "OOP'ta kalıtım hangi anahtar kelimeyle sağlanır?"}},
+  {"model": "main.question", "pk": 17, "fields": {"quiz": 4, "text": "C#'ta bir metodu override etmek için hangi anahtar kelime kullanılır?"}},
+  {"model": "main.question", "pk": 18, "fields": {"quiz": 4, "text": "C#'ta abstract sınıftan nesne oluşturulabilir mi?"}},
+  {"model": "main.question", "pk": 19, "fields": {"quiz": 4, "text": "C#'ta interface tanımlamak için hangi anahtar kelime kullanılır?"}},
+  {"model": "main.question", "pk": 20, "fields": {"quiz": 4, "text": "Encapsulation ne anlama gelir?"}},
+
+  {"model": "main.question", "pk": 21, "fields": {"quiz": 5, "text": "PHP dosyaları hangi uzantıyla kaydedilir?"}},
+  {"model": "main.question", "pk": 22, "fields": {"quiz": 5, "text": "PHP'de değişkenler hangi sembolle başlar?"}},
+  {"model": "main.question", "pk": 23, "fields": {"quiz": 5, "text": "PHP'de ekrana çıktı vermek için hangi komut kullanılır?"}},
+  {"model": "main.question", "pk": 24, "fields": {"quiz": 5, "text": "PHP'de yorum satırı hangi sembolle başlar?"}},
+  {"model": "main.question", "pk": 25, "fields": {"quiz": 5, "text": "PHP hangi tarafta çalışır?"}},
+
+  {"model": "main.question", "pk": 26, "fields": {"quiz": 6, "text": "PHP'de MySQL bağlantısı için hangi fonksiyon kullanılır?"}},
+  {"model": "main.question", "pk": 27, "fields": {"quiz": 6, "text": "PHP'de SQL sorgusu çalıştırmak için hangi fonksiyon kullanılır?"}},
+  {"model": "main.question", "pk": 28, "fields": {"quiz": 6, "text": "PHP'de veritabanından veri çekmek için hangi fonksiyon kullanılır?"}},
+  {"model": "main.question", "pk": 29, "fields": {"quiz": 6, "text": "SQL'de tüm kayıtları getirmek için hangi komut kullanılır?"}},
+  {"model": "main.question", "pk": 30, "fields": {"quiz": 6, "text": "PHP'de veritabanı bağlantısını kapatmak için hangi fonksiyon kullanılır?"}},
+
+  {"model": "main.choice", "pk": 1, "fields": {"question": 1, "text": "var", "is_correct": false}},
+  {"model": "main.choice", "pk": 2, "fields": {"question": 1, "text": "let", "is_correct": false}},
+  {"model": "main.choice", "pk": 3, "fields": {"question": 1, "text": "Anahtar kelime gerekmez", "is_correct": true}},
+  {"model": "main.choice", "pk": 4, "fields": {"question": 1, "text": "dim", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 5, "fields": {"question": 2, "text": "//", "is_correct": false}},
+  {"model": "main.choice", "pk": 6, "fields": {"question": 2, "text": "#", "is_correct": true}},
+  {"model": "main.choice", "pk": 7, "fields": {"question": 2, "text": "/*", "is_correct": false}},
+  {"model": "main.choice", "pk": 8, "fields": {"question": 2, "text": "--", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 9, "fields": {"question": 3, "text": "echo()", "is_correct": false}},
+  {"model": "main.choice", "pk": 10, "fields": {"question": 3, "text": "console.log()", "is_correct": false}},
+  {"model": "main.choice", "pk": 11, "fields": {"question": 3, "text": "print()", "is_correct": true}},
+  {"model": "main.choice", "pk": 12, "fields": {"question": 3, "text": "write()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 13, "fields": {"question": 4, "text": "Derlenen", "is_correct": false}},
+  {"model": "main.choice", "pk": 14, "fields": {"question": 4, "text": "Yorumlanan ve dinamik tipli", "is_correct": true}},
+  {"model": "main.choice", "pk": 15, "fields": {"question": 4, "text": "Statik tipli", "is_correct": false}},
+  {"model": "main.choice", "pk": 16, "fields": {"question": 4, "text": "Assembly dili", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 17, "fields": {"question": 5, "text": "Ondalık sayı", "is_correct": false}},
+  {"model": "main.choice", "pk": 18, "fields": {"question": 5, "text": "Metin", "is_correct": false}},
+  {"model": "main.choice", "pk": 19, "fields": {"question": 5, "text": "Tam sayı", "is_correct": true}},
+  {"model": "main.choice", "pk": 20, "fields": {"question": 5, "text": "Boolean", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 21, "fields": {"question": 6, "text": "{}", "is_correct": false}},
+  {"model": "main.choice", "pk": 22, "fields": {"question": 6, "text": "()", "is_correct": false}},
+  {"model": "main.choice", "pk": 23, "fields": {"question": 6, "text": "[]", "is_correct": true}},
+  {"model": "main.choice", "pk": 24, "fields": {"question": 6, "text": "<>", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 25, "fields": {"question": 7, "text": "[]", "is_correct": false}},
+  {"model": "main.choice", "pk": 26, "fields": {"question": 7, "text": "()", "is_correct": false}},
+  {"model": "main.choice", "pk": 27, "fields": {"question": 7, "text": "{}", "is_correct": true}},
+  {"model": "main.choice", "pk": 28, "fields": {"question": 7, "text": "<>", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 29, "fields": {"question": 8, "text": "Fark yoktur", "is_correct": false}},
+  {"model": "main.choice", "pk": 30, "fields": {"question": 8, "text": "Tuple değiştirilemez, liste değiştirilebilir", "is_correct": true}},
+  {"model": "main.choice", "pk": 31, "fields": {"question": 8, "text": "Liste değiştirilemez, tuple değiştirilebilir", "is_correct": false}},
+  {"model": "main.choice", "pk": 32, "fields": {"question": 8, "text": "Tuple daha hızlıdır sadece", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 33, "fields": {"question": 9, "text": "add()", "is_correct": false}},
+  {"model": "main.choice", "pk": 34, "fields": {"question": 9, "text": "insert()", "is_correct": false}},
+  {"model": "main.choice", "pk": 35, "fields": {"question": 9, "text": "append()", "is_correct": true}},
+  {"model": "main.choice", "pk": 36, "fields": {"question": 9, "text": "push()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 37, "fields": {"question": 10, "text": "Bir sayının karekökünü alır", "is_correct": false}},
+  {"model": "main.choice", "pk": 38, "fields": {"question": 10, "text": "Eleman sayısını döndürür", "is_correct": true}},
+  {"model": "main.choice", "pk": 39, "fields": {"question": 10, "text": "Listeyi sıralar", "is_correct": false}},
+  {"model": "main.choice", "pk": 40, "fields": {"question": 10, "text": "Listeyi tersine çevirir", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 41, "fields": {"question": 11, "text": "struct", "is_correct": false}},
+  {"model": "main.choice", "pk": 42, "fields": {"question": 11, "text": "class", "is_correct": true}},
+  {"model": "main.choice", "pk": 43, "fields": {"question": 11, "text": "object", "is_correct": false}},
+  {"model": "main.choice", "pk": 44, "fields": {"question": 11, "text": "type", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 45, "fields": {"question": 12, "text": "print()", "is_correct": false}},
+  {"model": "main.choice", "pk": 46, "fields": {"question": 12, "text": "echo()", "is_correct": false}},
+  {"model": "main.choice", "pk": 47, "fields": {"question": 12, "text": "Console.WriteLine()", "is_correct": true}},
+  {"model": "main.choice", "pk": 48, "fields": {"question": 12, "text": "System.out.println()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 49, "fields": {"question": 13, "text": "integer", "is_correct": false}},
+  {"model": "main.choice", "pk": 50, "fields": {"question": 13, "text": "int", "is_correct": true}},
+  {"model": "main.choice", "pk": 51, "fields": {"question": 13, "text": "number", "is_correct": false}},
+  {"model": "main.choice", "pk": 52, "fields": {"question": 13, "text": "num", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 53, "fields": {"question": 14, "text": "#", "is_correct": false}},
+  {"model": "main.choice", "pk": 54, "fields": {"question": 14, "text": "--", "is_correct": false}},
+  {"model": "main.choice", "pk": 55, "fields": {"question": 14, "text": "//", "is_correct": true}},
+  {"model": "main.choice", "pk": 56, "fields": {"question": 14, "text": "**", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 57, "fields": {"question": 15, "text": "&", "is_correct": false}},
+  {"model": "main.choice", "pk": 58, "fields": {"question": 15, "text": "+", "is_correct": true}},
+  {"model": "main.choice", "pk": 59, "fields": {"question": 15, "text": ".", "is_correct": false}},
+  {"model": "main.choice", "pk": 60, "fields": {"question": 15, "text": "concat()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 61, "fields": {"question": 16, "text": "implements", "is_correct": false}},
+  {"model": "main.choice", "pk": 62, "fields": {"question": 16, "text": "extends", "is_correct": false}},
+  {"model": "main.choice", "pk": 63, "fields": {"question": 16, "text": ":", "is_correct": true}},
+  {"model": "main.choice", "pk": 64, "fields": {"question": 16, "text": "inherits", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 65, "fields": {"question": 17, "text": "overwrite", "is_correct": false}},
+  {"model": "main.choice", "pk": 66, "fields": {"question": 17, "text": "override", "is_correct": true}},
+  {"model": "main.choice", "pk": 67, "fields": {"question": 17, "text": "virtual", "is_correct": false}},
+  {"model": "main.choice", "pk": 68, "fields": {"question": 17, "text": "new", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 69, "fields": {"question": 18, "text": "Evet", "is_correct": false}},
+  {"model": "main.choice", "pk": 70, "fields": {"question": 18, "text": "Hayır", "is_correct": true}},
+  {"model": "main.choice", "pk": 71, "fields": {"question": 18, "text": "Sadece alt sınıflar oluşturabilir", "is_correct": false}},
+  {"model": "main.choice", "pk": 72, "fields": {"question": 18, "text": "Duruma göre değişir", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 73, "fields": {"question": 19, "text": "abstract", "is_correct": false}},
+  {"model": "main.choice", "pk": 74, "fields": {"question": 19, "text": "class", "is_correct": false}},
+  {"model": "main.choice", "pk": 75, "fields": {"question": 19, "text": "interface", "is_correct": true}},
+  {"model": "main.choice", "pk": 76, "fields": {"question": 19, "text": "protocol", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 77, "fields": {"question": 20, "text": "Kalıtım", "is_correct": false}},
+  {"model": "main.choice", "pk": 78, "fields": {"question": 20, "text": "Veri gizleme ve kapsülleme", "is_correct": true}},
+  {"model": "main.choice", "pk": 79, "fields": {"question": 20, "text": "Çok biçimlilik", "is_correct": false}},
+  {"model": "main.choice", "pk": 80, "fields": {"question": 20, "text": "Soyutlama", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 81, "fields": {"question": 21, "text": ".html", "is_correct": false}},
+  {"model": "main.choice", "pk": 82, "fields": {"question": 21, "text": ".php", "is_correct": true}},
+  {"model": "main.choice", "pk": 83, "fields": {"question": 21, "text": ".py", "is_correct": false}},
+  {"model": "main.choice", "pk": 84, "fields": {"question": 21, "text": ".js", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 85, "fields": {"question": 22, "text": "#", "is_correct": false}},
+  {"model": "main.choice", "pk": 86, "fields": {"question": 22, "text": "@", "is_correct": false}},
+  {"model": "main.choice", "pk": 87, "fields": {"question": 22, "text": "$", "is_correct": true}},
+  {"model": "main.choice", "pk": 88, "fields": {"question": 22, "text": "&", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 89, "fields": {"question": 23, "text": "print()", "is_correct": false}},
+  {"model": "main.choice", "pk": 90, "fields": {"question": 23, "text": "console.log()", "is_correct": false}},
+  {"model": "main.choice", "pk": 91, "fields": {"question": 23, "text": "echo", "is_correct": true}},
+  {"model": "main.choice", "pk": 92, "fields": {"question": 23, "text": "write()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 93, "fields": {"question": 24, "text": "#", "is_correct": false}},
+  {"model": "main.choice", "pk": 94, "fields": {"question": 24, "text": "//", "is_correct": true}},
+  {"model": "main.choice", "pk": 95, "fields": {"question": 24, "text": "--", "is_correct": false}},
+  {"model": "main.choice", "pk": 96, "fields": {"question": 24, "text": "**", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 97, "fields": {"question": 25, "text": "İstemci tarafında", "is_correct": false}},
+  {"model": "main.choice", "pk": 98, "fields": {"question": 25, "text": "Sunucu tarafında", "is_correct": true}},
+  {"model": "main.choice", "pk": 99, "fields": {"question": 25, "text": "Her iki tarafta", "is_correct": false}},
+  {"model": "main.choice", "pk": 100, "fields": {"question": 25, "text": "Veritabanında", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 101, "fields": {"question": 26, "text": "mysql_connect()", "is_correct": false}},
+  {"model": "main.choice", "pk": 102, "fields": {"question": 26, "text": "mysqli_connect()", "is_correct": true}},
+  {"model": "main.choice", "pk": 103, "fields": {"question": 26, "text": "db_connect()", "is_correct": false}},
+  {"model": "main.choice", "pk": 104, "fields": {"question": 26, "text": "connect_mysql()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 105, "fields": {"question": 27, "text": "mysqli_run()", "is_correct": false}},
+  {"model": "main.choice", "pk": 106, "fields": {"question": 27, "text": "mysqli_execute()", "is_correct": false}},
+  {"model": "main.choice", "pk": 107, "fields": {"question": 27, "text": "mysqli_query()", "is_correct": true}},
+  {"model": "main.choice", "pk": 108, "fields": {"question": 27, "text": "mysqli_run_query()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 109, "fields": {"question": 28, "text": "mysqli_get()", "is_correct": false}},
+  {"model": "main.choice", "pk": 110, "fields": {"question": 28, "text": "mysqli_fetch_assoc()", "is_correct": true}},
+  {"model": "main.choice", "pk": 111, "fields": {"question": 28, "text": "mysqli_result()", "is_correct": false}},
+  {"model": "main.choice", "pk": 112, "fields": {"question": 28, "text": "mysqli_data()", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 113, "fields": {"question": 29, "text": "GET * FROM tablo", "is_correct": false}},
+  {"model": "main.choice", "pk": 114, "fields": {"question": 29, "text": "SELECT ALL tablo", "is_correct": false}},
+  {"model": "main.choice", "pk": 115, "fields": {"question": 29, "text": "SELECT * FROM tablo", "is_correct": true}},
+  {"model": "main.choice", "pk": 116, "fields": {"question": 29, "text": "FETCH * FROM tablo", "is_correct": false}},
+
+  {"model": "main.choice", "pk": 117, "fields": {"question": 30, "text": "mysqli_end()", "is_correct": false}},
+  {"model": "main.choice", "pk": 118, "fields": {"question": 30, "text": "mysqli_close()", "is_correct": true}},
+  {"model": "main.choice", "pk": 119, "fields": {"question": 30, "text": "mysqli_disconnect()", "is_correct": false}},
+  {"model": "main.choice", "pk": 120, "fields": {"question": 30, "text": "mysqli_stop()", "is_correct": false}}
+]

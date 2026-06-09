@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Dersler — QuizPlatform{% endblock %}
+
+{% block content %}
+
+<script>
+    function filterRank(type) {
+        window.location.href = '?rank=' + type;
+    }
+</script>
+
+<style>
+    .rank-btn { cursor:pointer; font-size:0.8rem; font-weight:700; padding:6px 16px; border-radius:20px; border:1.5px solid var(--border); transition: all 0.2s; }
+    .rank-btn.active { background:var(--gold-light); color:var(--gold); border-color:var(--gold); }
+    .rank-btn:not(.active):hover { background:var(--bg); border-color:var(--muted); }
+</style>
+
+<!-- KARŞILAMA BANNER -->
+<div class="hero-banner">
+    <div class="hero-circle" style="right:-20px; top:-20px; width:200px; height:200px;"></div>
+    <div class="hero-circle" style="right:60px; bottom:-40px; width:120px; height:120px; opacity:0.8;"></div>
+    <div style="position:relative; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+        <div>
+            <p style="color:var(--gold); font-weight:700; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Hoş geldin 👋</p>
+            <h1 style="font-size:2rem; font-weight:800; color:white; margin-bottom:8px; letter-spacing:-0.5px;">{{ request.user.username }}</h1>
+            
+            {% if earned_badges %}
+            <div style="display:flex; gap:8px; margin-top:12px;">
+                {% for eb in earned_badges %}
+                <div title="{{ eb.badge.name }}: {{ eb.badge.description }}" 
+                     style="width:32px; height:32px; background:rgba(255,255,255,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; cursor:help; border:1px solid rgba(255,255,255,0.2);">
+                    {{ eb.badge.icon }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <a href="{% url 'results' %}" style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.1); color:white; text-decoration:none; padding:10px 20px; border-radius:10px; font-size:0.85rem; font-weight:600; transition:background 0.2s;">
+            📊 Sonuçlarıma Git →
+        </a>
+    </div>
+</div>
+
+<!-- İSTATİSTİK KARTLAR -->
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:40px;">
+    <div class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:2.2rem; font-weight:800; color:var(--accent); letter-spacing:-1px; margin-bottom:4px;">
+            {{ total_quiz }}
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Quiz Çözüldü</div>
+    </div>
+    <div class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:2.2rem; font-weight:800; color:var(--success); letter-spacing:-1px; margin-bottom:4px;">
+            {{ total_correct }}
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Doğru Cevap</div>
+    </div>
+    <div class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:2.2rem; font-weight:800; color:var(--gold); letter-spacing:-1px; margin-bottom:4px;">
+            %{{ basari_orani }}
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Başarı Oranı</div>
+    </div>
+</div>
+
+<!-- LİDERBOARD -->
+<div style="margin-bottom:40px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+        <div>
+            <div class="accent-line"></div>
+            <h2 style="font-size:1.25rem; font-weight:800; letter-spacing:-0.3px;">🏆 Liderboard</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+            <span onclick="filterRank('dept')" class="rank-btn {% if rank_type == 'dept' %}active{% endif %}">
+                Bölümüm
+            </span>
+            <span onclick="filterRank('all')" class="rank-btn {% if rank_type == 'all' %}active{% endif %}">
+                Genel
+            </span>
+        </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;" id="leaderboard-container">
+        {% for entry in leaderboard %}
+        
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 24px; border-bottom:1px solid var(--border); 
+                    {% if entry.user == request.user %}background:rgba(212,160,23,0.06);{% endif %}
+                    {% if forloop.counter == 1 %}background:linear-gradient(90deg, rgba(212,160,23,0.1) 0%, transparent 100%);{% endif %}">
+
+            <div style="width:32px; text-align:center; font-weight:800; font-size:1.2rem;">
+                {% if forloop.counter == 1 %}🥇
+                {% elif forloop.counter == 2 %}🥈
+                {% elif forloop.counter == 3 %}🥉
+                {% else %}<span style="color:var(--muted); font-size:1rem;">{{ forloop.counter }}</span>
+                {% endif %}
+            </div>
+
+            <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.95rem;">
+                    {{ entry.user.username }}
+                    {% if entry.user == request.user %}
+                    <span style="font-size:0.7rem; background:var(--gold-light); color:var(--gold); padding:2px 8px; border-radius:20px; margin-left:6px;">Sen</span>
+                    {% endif %}
+                </div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+                    {{ entry.user.result_set.count }} quiz tamamlandı
+                </div>
+            </div>
+
+            <div style="text-align:right;">
+                <div style="font-size:1.2rem; font-weight:800; color:var(--accent);">{{ entry.total_score }}</div>
+                <div style="font-size:0.75rem; color:var(--muted);">toplam puan</div>
+            </div>
+        </div>
+
+        {% empty %}
+        <div style="text-align:center; padding:40px; color:var(--muted);">
+            Henüz sıralama oluşmadı.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- BAŞLIK -->
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+    <div>
+        <div class="accent-line"></div>
+        <h2 style="font-size:1.25rem; font-weight:800; letter-spacing:-0.3px;">Dersler</h2>
+    </div>
+
+    <!-- Arama Çubuğu -->
+    <form method="GET" style="flex:1; max-width:400px; position:relative;">
+        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Ders ara..."
+               style="width:100%; padding:10px 16px 10px 40px; border-radius:12px; border:1.5px solid var(--border); font-size:0.9rem; transition:all 0.2s; outline:none;"
+               onfocus="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 0 4px rgba(30,58,95,0.05)'"
+               onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+        <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:1rem;">🔍</span>
+        {% if rank_type %}
+            <input type="hidden" name="rank" value="{{ rank_type }}">
+        {% endif %}
+    </form>
+
+    <span style="background:var(--gold-light); color:var(--gold); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:20px;">
+        {{ courses|length }} ders
+    </span>
+</div>
+
+{% if courses %}
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+        {% for course in courses %}
+        <a href="{% url 'course_detail' course.id %}" style="text-decoration:none;">
+            <div class="card card-clickable" style="padding:24px;">
+
+                <div style="width:48px; height:48px; border-radius:12px; background:var(--gold-light);
+                            display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:16px;">
+                    📚
+                </div>
+
+                <div style="font-weight:700; font-size:1rem; color:var(--text); margin-bottom:6px;">{{ course.name }}</div>
+                <div style="font-size:0.8rem; color:var(--muted);">{{ course.quiz_set.count }} quiz mevcut</div>
+
+                <div style="margin-top:20px; display:flex; align-items:center; gap:6px; color:var(--accent); font-size:0.85rem; font-weight:700;">
+                    Quizleri gör <span>→</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="card" style="text-align:center; padding:80px 32px;">
+        <div style="font-size:3rem; margin-bottom:16px;">📭</div>
+        <div style="font-weight:700; font-size:1.1rem; margin-bottom:8px;">Henüz ders yok</div>
+        <div style="color:var(--muted); font-size:0.875rem;">Admin panelinden ders ekleyebilirsin.</div>
+    </div>
+{% endif %}
+
+{% endblock %}

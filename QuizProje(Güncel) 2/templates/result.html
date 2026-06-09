@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Sonuç — {{ quiz.title }}{% endblock %}
+
+{% block content %}
+
+<div style="width:100%; margin:0 auto; text-align:center;">
+
+    <!-- BAŞARI DURUMU -->
+    <div class="card" style="padding:48px 32px; margin-bottom:24px; position:relative; overflow:hidden;">
+        
+        {% if is_passed %}
+        <div style="position:absolute; top:-20px; right:-20px; font-size:8rem; opacity:0.05; transform:rotate(15deg);">🏆</div>
+        <div style="font-size:4rem; margin-bottom:16px;">🎉</div>
+        <h1 style="font-size:1.8rem; font-weight:800; color:var(--success); margin-bottom:8px;">Tebrikler, Geçtiniz!</h1>
+        <p style="color:var(--muted); font-size:0.95rem;">Sınavı başarıyla tamamladın.</p>
+        {% else %}
+        <div style="position:absolute; top:-20px; right:-20px; font-size:8rem; opacity:0.05; transform:rotate(15deg);">✍️</div>
+        <div style="font-size:4rem; margin-bottom:16px;">👨‍💻</div>
+        <h1 style="font-size:1.8rem; font-weight:800; color:var(--danger); margin-bottom:8px;">Maalesef, Kaldınız.</h1>
+        <p style="color:var(--muted); font-size:0.95rem;">Geçmek için {{ quiz.passing_score }} puan almalıydın.</p>
+        {% endif %}
+
+        <div style="margin:32px 0; display:flex; justify-content:center; gap:40px;">
+            <div>
+                <div style="font-size:2.5rem; font-weight:800; color:var(--accent);">%{{ score }}</div>
+                <div style="font-size:0.75rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:1px;">Başarı</div>
+            </div>
+            <div style="width:1px; background:var(--border);"></div>
+            <div>
+                <div style="font-size:2.5rem; font-weight:800; color:var(--success);">{{ correct }}</div>
+                <div style="font-size:0.75rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:1px;">Doğru</div>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <a href="{% url 'quiz_review' quiz.id %}" class="btn btn-primary" style="justify-content:center; padding:14px;">
+                🔍 Soruları İncele
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-ghost" style="justify-content:center; padding:14px;">
+                🏠 Ana Sayfaya Dön
+            </a>
+        </div>
+
+    </div>
+
+    <!-- İSTATİSTİK ÖZET -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+        <div class="card" style="padding:16px;">
+            <div style="font-size:1.2rem; font-weight:800; color:var(--text);">{{ total }}</div>
+            <div style="font-size:0.7rem; color:var(--muted); font-weight:700;">TOPLAM SORU</div>
+        </div>
+        <div class="card" style="padding:16px;">
+            <div style="font-size:1.2rem; font-weight:800; color:var(--danger);">{{ wrong }}</div>
+            <div style="font-size:0.7rem; color:var(--muted); font-weight:700;">YANLIŞ</div>
+        </div>
+        <div class="card" style="padding:16px;">
+            <div style="font-size:1.2rem; font-weight:800; color:var(--gold);">{{ quiz.time_limit }}dk</div>
+            <div style="font-size:0.7rem; color:var(--muted); font-weight:700;">SÜRE</div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

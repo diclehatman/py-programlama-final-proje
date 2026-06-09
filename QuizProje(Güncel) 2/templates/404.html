@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Sayfa Bulunamadı{% endblock %}
+
+{% block content %}
+<div style="width:100%; margin:0 auto; text-align:center; padding:60px 0;">
+
+    <div style="font-size:6rem; font-weight:700; color:var(--border); line-height:1;">404</div>
+
+    <div style="font-size:2rem; margin:16px 0;">🔍</div>
+
+    <h1 style="font-size:1.4rem; font-weight:700; margin-bottom:12px;">Sayfa Bulunamadı</h1>
+    <p style="color:var(--muted); margin-bottom:32px;">
+        Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.
+    </p>
+
+    <div style="display:flex; gap:12px; justify-content:center;">
+        <a href="{% url 'home' %}" class="btn btn-primary">🏠 Ana Sayfa</a>
+        <a href="javascript:history.back()" class="btn btn-ghost">← Geri Dön</a>
+    </div>
+
+</div>
+{% endblock %}

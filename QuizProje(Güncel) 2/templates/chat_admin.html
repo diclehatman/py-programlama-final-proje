@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Sohbet Yönetimi — QuizPlatform{% endblock %}
+
+{% block content %}
+
+<div style="margin-bottom:32px;">
+    <div class="accent-line" style="margin-bottom:10px;"></div>
+    <h1 style="font-size:1.4rem; font-weight:800; letter-spacing:-0.3px;">💬 Sohbet Yönetimi</h1>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">Quiz sohbet odalarını yönet ve öğrencilere cevap ver</p>
+</div>
+
+<div style="display:grid; gap:12px;">
+    {% for quiz in quizzes %}
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; padding:20px 28px;">
+        <div style="display:flex; align-items:center; gap:16px;">
+            <div style="width:48px; height:48px; border-radius:12px; background:var(--gold-light);
+                        display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+                💬
+            </div>
+            <div>
+                <div style="font-weight:700; font-size:0.95rem;">{{ quiz.title }}</div>
+                <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+                    {{ quiz.course.name }} •
+                    {{ quiz.chatmessage_set.count }} mesaj
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'chat' quiz.id %}" class="chat-nav-btn">
+            💬 Sohbete Gir
+        </a>
+    </div>
+    {% empty %}
+    <div class="card" style="text-align:center; padding:60px;">
+        <div style="font-size:2.5rem; margin-bottom:12px;">📭</div>
+        <div style="font-weight:700;">Henüz quiz yok</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

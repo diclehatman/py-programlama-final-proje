@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Öğrenci Girişi — QuizPlatform{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh; display:grid; grid-template-columns:1fr 1fr; margin:-48px -24px;">
+
+    <!-- SOL PANEL -->
+    <div style="background:var(--accent); padding:60px; display:flex; flex-direction:column; justify-content:space-between; min-height:100vh;">
+
+        <div>
+            <a href="{% url 'login_choice' %}" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-bottom:60px;">
+                <div style="width:36px; height:36px; background:var(--gold); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem;">⚡</div>
+                <span style="font-weight:800; font-size:1.1rem; color:white;">QuizPlatform</span>
+            </a>
+
+            <h1 style="font-size:2.4rem; font-weight:800; color:white; line-height:1.2; margin-bottom:20px; letter-spacing:-1px;">
+                Tekrar hoş<br>
+                <span style="color:var(--gold);">geldin!</span>
+            </h1>
+
+            <p style="color:rgba(255,255,255,0.6); font-size:0.95rem; line-height:1.8;">
+                Hesabına giriş yap ve kaldığın yerden devam et. Quizlerin seni bekliyor.
+            </p>
+        </div>
+
+        <a href="{% url 'login_choice' %}" style="display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,0.5); font-size:0.85rem; text-decoration:none; font-weight:500;">
+            ← Ana sayfaya dön
+        </a>
+    </div>
+
+    <!-- SAĞ PANEL -->
+    <div style="display:flex; align-items:center; justify-content:center; padding:60px; background:var(--bg);">
+        <div style="width:100%; max-width:360px;">
+
+            <div style="margin-bottom:36px;">
+                <div class="accent-line"></div>
+                <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:8px; letter-spacing:-0.5px;">Giriş Yap</h2>
+                <p style="color:var(--muted); font-size:0.9rem;">Hesabına erişmek için bilgilerini gir</p>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger">⚠ {{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" name="username" placeholder="kullanici_adi" autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" name="password" placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:13px; font-size:0.95rem; justify-content:center; margin-top:4px;">
+                    Giriş Yap →
+                </button>
+            </form>
+
+            <div class="divider">veya</div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <a href="{% url 'password_reset' %}" class="text-link">Şifremi unuttum</a>
+                <a href="{% url 'register' %}" class="text-link" style="font-weight:700;">Kayıt ol →</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

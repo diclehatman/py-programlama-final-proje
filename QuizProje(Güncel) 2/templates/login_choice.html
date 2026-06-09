@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Giriş Yap — Quiz Platformu{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh; display:grid; grid-template-columns:1fr 1fr; margin:-48px -24px;">
+
+    <!-- SOL PANEL -->
+    <div style="background:var(--accent); padding:60px; display:flex; flex-direction:column; justify-content:space-between; min-height:100vh;">
+        
+        <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:60px;">
+                <div style="width:36px; height:36px; background:var(--gold); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem;">⚡</div>
+                <span style="font-weight:800; font-size:1.1rem; color:white; letter-spacing:-0.3px;">QuizPlatform</span>
+            </div>
+
+            <h1 style="font-size:2.8rem; font-weight:800; color:white; line-height:1.15; margin-bottom:20px; letter-spacing:-1px;">
+                Bilgini test et,<br>
+                <span style="color:var(--gold);">sınırlarını zorla.</span>
+            </h1>
+
+            <p style="color:rgba(255,255,255,0.65); font-size:1rem; line-height:1.7; max-width:380px;">
+                Derslerini çalış, quizlere katıl ve performansını takip et. Öğrenmenin en etkili yolu burada.
+            </p>
+        </div>
+
+        <div style="display:flex; gap:32px;">
+            <div>
+                <div style="font-size:1.75rem; font-weight:800; color:var(--gold);">100+</div>
+                <div style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin-top:2px;">Quiz Sorusu</div>
+            </div>
+            <div>
+                <div style="font-size:1.75rem; font-weight:800; color:var(--gold);">10+</div>
+                <div style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin-top:2px;">Ders</div>
+            </div>
+            <div>
+                <div style="font-size:1.75rem; font-weight:800; color:var(--gold);">∞</div>
+                <div style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin-top:2px;">Öğrenme</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAĞ PANEL -->
+    <div style="display:flex; align-items:center; justify-content:center; padding:60px; background:var(--bg);">
+        <div style="width:100%; max-width:360px;">
+
+            <div style="margin-bottom:40px;">
+                <div class="accent-line"></div>
+                <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:8px; letter-spacing:-0.5px;">Hoş Geldin</h2>
+                <p style="color:var(--muted); font-size:0.9rem;">Devam etmek için giriş türünü seç</p>
+            </div>
+
+            <a href="{% url 'user_login' %}" class="choice-btn" style="margin-bottom:12px;">
+                <div style="width:44px; height:44px; background:rgba(30,58,95,0.08); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+                    👤
+                </div>
+                <div style="flex:1;">
+                    <div style="font-weight:700; font-size:0.95rem;">Öğrenci Girişi</div>
+                    <div style="font-size:0.8rem; color:var(--muted); font-weight:400; margin-top:2px;">Quizlere katıl ve sonuçlarını gör</div>
+                </div>
+                <span style="color:var(--muted); font-size:1.1rem;">→</span>
+            </a>
+
+            <a href="{% url 'admin:login' %}" class="choice-btn">
+                <div style="width:44px; height:44px; background:var(--gold-light); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+                    ⚙️
+                </div>
+                <div style="flex:1;">
+                    <div style="font-weight:700; font-size:0.95rem;">Yönetici Girişi</div>
+                    <div style="font-size:0.8rem; color:var(--muted); font-weight:400; margin-top:2px;">Sınavları ve içerikleri yönet</div>
+                </div>
+                <span style="color:var(--muted); font-size:1.1rem;">→</span>
+            </a>
+
+            <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:32px;">
+                QuizPlatform © 2026 — Final Projesi
+            </p>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

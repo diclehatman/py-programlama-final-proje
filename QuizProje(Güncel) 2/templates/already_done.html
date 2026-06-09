@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Zaten Çözüldü{% endblock %}
+
+{% block content %}
+<div style="width:100%; margin:0 auto; text-align:center;">
+    <div class="card" style="padding:48px 32px;">
+        <div style="font-size:3rem; margin-bottom:16px;">🔒</div>
+        <h1 style="font-size:1.4rem; font-weight:700; margin-bottom:12px;">Bu Quizi Zaten Çözdün</h1>
+        <p style="color:var(--muted); margin-bottom:24px;">
+            <strong>{{ quiz.title }}</strong> quizini daha önce tamamladın. Her quiz yalnızca bir kez çözülebilir.
+        </p>
+        <a href="{% url 'course_detail' quiz.course.id %}" class="btn btn-primary">← Derslere Dön</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quiz Platformu{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f8f7f2;
+            --surface: #ffffff;
+            --border: #e8e4d9;
+            --accent: #1e3a5f;
+            --accent-hover: #162d4a;
+            --gold: #d4a017;
+            --gold-light: rgba(212,160,23,0.12);
+            --text: #1a1a2e;
+            --muted: #7a7a8c;
+            --success: #2d6a4f;
+            --success-bg: rgba(45,106,79,0.1);
+            --danger: #c1121f;
+            --danger-bg: rgba(193,18,31,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg: #1a1f2e;
+            --surface: #242938;
+            --border: #363d52;
+            --accent: #d4a017;
+            --accent-hover: #e6b420;
+            --gold: #d4a017;
+            --gold-light: rgba(212,160,23,0.12);
+            --text: #e8e6df;
+            --muted: #9ba3b8;
+            --success: #3fb950;
+            --success-bg: rgba(63,185,80,0.1);
+            --danger: #f85149;
+            --danger-bg: rgba(248,81,73,0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--accent);
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        [data-theme="dark"] .navbar-brand { color: var(--gold); }
+
+        .navbar-brand span {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        [data-theme="dark"] .navbar-brand span { background: var(--gold); }
+
+        .navbar-actions { display: flex; gap: 10px; align-items: center; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,58,95,0.25); }
+        [data-theme="dark"] .btn-primary { box-shadow: none; }
+        [data-theme="dark"] .btn-primary:hover { box-shadow: 0 4px 12px rgba(212,160,23,0.3); }
+
+        .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+        .btn-ghost:hover { color: var(--text); border-color: var(--muted); background: var(--bg); }
+
+        .btn-user { color: var(--accent); font-weight: 700; border-color: var(--border); }
+        [data-theme="dark"] .btn-user { color: var(--gold); }
+        .btn-user:hover { background: var(--bg); border-color: var(--accent); }
+        [data-theme="dark"] .btn-user:hover { border-color: var(--gold); }
+
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-gold:hover { background: #c49015; transform: translateY(-1px); }
+
+        .btn-danger { background: transparent; color: var(--danger); border: 1px solid transparent; }
+        .btn-danger:hover { background: var(--danger-bg); border-color: var(--danger); }
+
+        .container { width: 92%; max-width: 1440px; margin: 0 auto; padding: 48px 0; }
+
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: border-color 0.2s; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+        .form-group input { width: 100%; padding: 12px 16px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; }
+        .form-group input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30,58,95,0.08); }
+        [data-theme="dark"] .form-group input:focus { box-shadow: 0 0 0 3px rgba(212,160,23,0.12); }
+
+        .alert { padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; font-weight: 500; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        .alert-danger { background: var(--danger-bg); border: 1px solid rgba(193,18,31,0.2); color: var(--danger); }
+        .alert-success { background: var(--success-bg); border: 1px solid rgba(45,106,79,0.2); color: var(--success); }
+
+        .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        .choice-btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 20px 24px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; margin-bottom: 12px; }
+        .choice-btn:hover { border-color: var(--accent); background: var(--surface); transform: translateX(5px); box-shadow: 0 4px 16px rgba(30,58,95,0.08); }
+        [data-theme="dark"] .choice-btn:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(212,160,23,0.1); }
+        .choice-btn .icon { font-size: 1.5rem; width: 44px; text-align: center; }
+        .choice-btn .arrow { margin-left: auto; color: var(--muted); font-size: 1.1rem; }
+
+        .text-link { color: var(--accent); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+        .text-link:hover { text-decoration: underline; }
+        [data-theme="dark"] .text-link { color: var(--gold); }
+
+        .text-muted { color: var(--muted); font-size: 0.875rem; }
+        .logout-form { display: inline; margin: 0; padding: 0; }
+
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 8px;
+            min-width: 190px;
+            z-index: 100;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+        .dropdown-menu.active { display: block; }
+        .dropdown-item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; color: var(--text); text-decoration: none; transition: background 0.15s; width: 100%; text-align: left; background: none; border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .dropdown-item:hover { background: var(--bg); }
+        .dropdown-item.danger { color: var(--danger); }
+
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .badge-success { background: var(--success-bg); color: var(--success); }
+
+        .accent-line { width: 40px; height: 4px; background: var(--gold); border-radius: 2px; margin-bottom: 10px; }
+
+        .chat-nav-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: white; background: var(--gold); text-decoration: none; transition: all 0.2s; border: none; }
+        .chat-nav-btn:hover { background: #c49015; transform: translateY(-1px); }
+
+        /* Unified Components */
+        .hero-banner { 
+            background: var(--accent); 
+            border-radius: 20px; 
+            padding: 40px 48px; 
+            margin-bottom: 24px; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .hero-circle { 
+            position: absolute; 
+            background: rgba(212,160,23,0.1); 
+            border-radius: 50%; 
+        }
+        .card-clickable { 
+            height: 100%; 
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
+            cursor: pointer; 
+        }
+        .card-clickable:hover { 
+            border-color: var(--accent); 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 32px rgba(30,58,95,0.1); 
+        }
+        [data-theme="dark"] .card-clickable:hover { 
+            border-color: var(--gold); 
+            box-shadow: 0 12px 32px rgba(212,160,23,0.1); 
+        }
+    </style>
+</head>
+<body>
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="navbar-brand">
+        <span>⚡</span>
+        QuizPlatform
+    </a>
+    <div class="navbar-actions">
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}" class="btn btn-ghost">⚙️ Admin Panel</a>
+                <a href="{% url 'chat_admin' %}" class="chat-nav-btn">💬 Sohbetler</a>
+                <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">🚪 Çıkış</button>
+                </form>
+            {% else %}
+                <a href="{% url 'results' %}" class="btn btn-ghost">📊 Sonuçlarım</a>
+                <div class="dropdown">
+                    <button class="btn btn-user" onclick="toggleDropdown(event)">👤 {{ user.username }} ▾</button>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="{% url 'profile' %}" class="dropdown-item">⚙️ Profilim</a>
+                        <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item danger">
+                                🚪 Çıkış Yap
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+        <button onclick="toggleTheme()" class="btn btn-ghost" id="theme-btn">🌙</button>
+    </div>
+</nav>
+{% endblock %}
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+    const saved = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        localStorage.setItem('jazzmin-theme-mode', next); // Admin paneli ile senkronize et
+        document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        const menu = document.getElementById('dropdown-menu');
+        menu.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function() {
+        const menu = document.getElementById('dropdown-menu');
+        if (menu) menu.classList.remove('active');
+    });
+</script>
+
+</body>
+</html>

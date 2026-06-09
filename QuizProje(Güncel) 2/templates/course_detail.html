@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.name }} — QuizPlatform{% endblock %}
+
+{% block content %}
+
+<!-- BREADCRUMB -->
+<div style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin-bottom:32px;">
+    <a href="{% url 'home' %}" class="text-link" style="color:var(--muted);">Dersler</a>
+    <span>›</span>
+    <span style="color:var(--text); font-weight:600;">{{ course.name }}</span>
+</div>
+
+<!-- BAŞLIK -->
+<div class="hero-banner" style="padding:36px 48px; margin-bottom:40px;">
+    <div class="hero-circle" style="right:-20px; top:-20px; width:180px; height:180px;"></div>
+    <div style="position:relative;">
+        <p style="color:var(--gold); font-weight:700; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Ders</p>
+        <h1 style="font-size:1.8rem; font-weight:800; color:white; margin-bottom:8px; letter-spacing:-0.5px;">{{ course.name }}</h1>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem;">{{ quizzes|length }} quiz mevcut — birini seç ve başla</p>
+    </div>
+</div>
+
+<!-- BAŞLIK -->
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+    <div>
+        <div class="accent-line"></div>
+        <h2 style="font-size:1.1rem; font-weight:800;">Quizler</h2>
+    </div>
+    <span style="background:var(--gold-light); color:var(--gold); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:20px;">
+        {{ quizzes|length }} quiz
+    </span>
+</div>
+
+{% if quizzes %}
+    <div style="display:grid; gap:12px;">
+        {% for quiz in quizzes %}
+        <div class="card card-clickable" style="display:flex; align-items:center; justify-content:space-between; padding:20px 28px;">
+
+            <a href="{% url 'quiz_detail' quiz.id %}" style="text-decoration:none; display:flex; align-items:center; gap:16px; flex:1;">
+                <div style="width:48px; height:48px; border-radius:12px; background:var(--gold-light);
+                            display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+                    📝
+                </div>
+                <div>
+                    <div style="font-weight:700; color:var(--text); font-size:0.95rem;">{{ quiz.title }}</div>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-top:4px; display:flex; align-items:center; gap:12px;">
+                        <span>⏱ {{ quiz.time_limit }} dakika</span>
+                        <span>•</span>
+                        <span>{{ quiz.question_set.count }} soru</span>
+                    </div>
+                </div>
+            </a>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                {% if quiz.id in done_quiz_ids %}
+                    <span style="font-size:0.75rem; font-weight:700; color:var(--success);
+                                 background:var(--success-bg); padding:5px 12px; border-radius:20px;">
+                        ✓ Tamamlandı
+                    </span>
+                {% else %}
+                    <a href="{% url 'quiz_detail' quiz.id %}" style="text-decoration:none; font-size:0.75rem; font-weight:700; color:var(--gold);
+                                 background:var(--gold-light); padding:5px 12px; border-radius:20px;">
+                        Başla
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'chat' quiz.id %}"
+                   style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:700;
+                          color:white; background:var(--accent); padding:6px 14px;
+                          border-radius:20px; text-decoration:none;">
+                    💬 Sohbet
+                </a>
+
+                <span style="color:var(--muted); font-size:1.1rem;">→</span>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="card" style="text-align:center; padding:80px 32px;">
+        <div style="font-size:3rem; margin-bottom:16px;">📭</div>
+        <div style="font-weight:700; font-size:1.1rem; margin-bottom:8px;">Bu derse ait quiz yok</div>
+        <div style="color:var(--muted); font-size:0.875rem;">Admin panelinden quiz eklenebilir.</div>
+    </div>
+{% endif %}
+
+{% endblock %}
